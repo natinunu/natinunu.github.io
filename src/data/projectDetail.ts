@@ -1,4 +1,5 @@
-import { PROJECTS, type MediaTone } from "./projects";
+import { PROJECTS, PASSWORD_GATED_SLUGS, type MediaTone } from "./projects";
+import { isUnlocked } from "../state/UnlockProvider";
 
 export type ProjectImageItem = {
   /** Omit or leave empty to show a device-frame placeholder in that column. */
@@ -481,6 +482,7 @@ export const PROJECT_PAGE_BY_SLUG: Partial<Record<string, ProjectPageData>> = {
 
 export function resolveProjectPage(slug: string | undefined): ProjectPageData | null {
   if (!slug) return null;
+  if (PASSWORD_GATED_SLUGS.has(slug) && !isUnlocked()) return null;
   const fromMap = PROJECT_PAGE_BY_SLUG[slug];
   if (fromMap) return fromMap;
   const base = PROJECTS.find((p) => p.slug === slug);

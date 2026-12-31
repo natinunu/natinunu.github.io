@@ -1,1 +1,1 @@
-export const LINKEDIN_URL = "https://www.linkedin.com/";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/natalymedinanu/";

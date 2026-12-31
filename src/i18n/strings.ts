@@ -28,6 +28,10 @@ export const STRINGS: Record<
     langAria: string;
     langMenuLabel: string;
     addImagePlaceholder: string;
+    seeMoreWork: string;
+    unlockPasswordPlaceholder: string;
+    unlockSubmit: string;
+    unlockError: string;
     aboutSections: { label: string; content: string }[];
     blockTitle: Record<string, string>;
   }
@@ -57,26 +61,40 @@ export const STRINGS: Record<
     langAria: "Language",
     langMenuLabel: "Choose language",
     addImagePlaceholder: "Add image",
+    seeMoreWork: "See more of my work",
+    unlockPasswordPlaceholder: "Password",
+    unlockSubmit: "Unlock",
+    unlockError: "Incorrect password",
     aboutSections: [
       {
         label: "Profile",
         content:
-          "Passionate Product Designer dedicated to humanizing technology and enhancing user experiences. My goal is to create practical tools and products that cater to the needs of today's society.",
+          "I'm a product designer based in Chile. Since 2019 I've designed mobile shopping and promotions experiences, including work for Uber Eats and Cornershop. I like making complex things feel simple.",
       },
       {
         label: "Experience",
-        content:
-          "Over the past six years, I've been on an exciting journey in the tech world, working hand in hand with amazing engineering, product, and marketing teams. From diving into insightful research to managing creative teams and even doing a bit of hands-on coding, my diverse skill set brings a playful integration of design and tech to every project.",
+        content: [
+          "At Uber Eats I worked on how people browse menus, choose quantities and use offers, including the logic behind offers across multiple products. At Cornershop I led the design of its first promotions system on iOS and Android.",
+          "I've also worked on projects for Itaú, Caja Los Andes, SERNAC (Chile's consumer protection agency) and Coordinador Eléctrico Nacional (the national grid operator). Most were for customers, and some were internal tools.",
+        ].join("\n\n"),
       },
       {
-        label: "Skills",
+        label: "How I work",
         content:
-          "My forte lies in crafting cohesive design systems that elevate the overall user experience. In a design management role, I excel in leading collaborative teams, aligning creative efforts with overarching business goals. Additionally, my coding proficiency bridges the design-implementation gap, contributing to impactful project outcomes.",
+          "I sketch early, test often and pay special attention to the cases that break a nice design. I like working closely with product and engineering, and I'm always happy to change an idea when we learn something new.",
+      },
+      {
+        label: "Now",
+        content:
+          "I'm building Hold, an Apple Watch breathing app, in SwiftUI with Claude Code.",
       },
       {
         label: "Tools",
-        content:
-          "Proficient in Figma, HTML, and CSS. I also work with AI-assisted design and build tools: Cursor, Figma Make, Claude, and Lovable.",
+        content: "Figma, Amplitude, Claude, Cursor, Figma Make, Lovable, HTML, CSS",
+      },
+      {
+        label: "Languages",
+        content: "Spanish (native), English (fluent)",
       },
     ],
     blockTitle: {
@@ -110,26 +128,40 @@ export const STRINGS: Record<
     langAria: "Idioma",
     langMenuLabel: "Elegir idioma",
     addImagePlaceholder: "Añadir imagen",
+    seeMoreWork: "Ver más de mi trabajo",
+    unlockPasswordPlaceholder: "Contraseña",
+    unlockSubmit: "Desbloquear",
+    unlockError: "Contraseña incorrecta",
     aboutSections: [
       {
         label: "Perfil",
         content:
-          "Diseñadora de producto enfocada en humanizar la tecnología y mejorar la experiencia de usuario. Mi objetivo es crear herramientas y productos útiles que respondan a las necesidades de la sociedad actual.",
+          "Soy diseñadora de producto y vivo en Chile. Desde 2019 diseño experiencias móviles de compra y promociones, incluido mi trabajo para Uber Eats y Cornershop. Me gusta hacer que lo complejo se sienta simple.",
       },
       {
         label: "Experiencia",
-        content:
-          "En los últimos años he recorrido un camino apasionante en tecnología, colaborando de cerca con equipos de ingeniería, producto y marketing. Desde investigación hasta liderar equipos creativos y algo de código, integro diseño y tecnología en cada proyecto.",
+        content: [
+          "En Uber Eats trabajé en cómo las personas exploran menús, eligen cantidades y usan ofertas, incluida la lógica de las ofertas en varios productos. En Cornershop lideré el diseño de su primer sistema de promociones en iOS y Android.",
+          "También he trabajado en proyectos para Itaú, Caja Los Andes, SERNAC y el Coordinador Eléctrico Nacional. La mayoría eran para clientes finales y algunos eran herramientas internas.",
+        ].join("\n\n"),
       },
       {
-        label: "Habilidades",
+        label: "Cómo trabajo",
         content:
-          "Me especializo en sistemas de diseño coherentes que elevan la experiencia global. En roles de liderazgo alineo el trabajo creativo con objetivos de negocio; el código me ayuda a acortar la distancia entre diseño e implementación.",
+          "Hago bocetos desde el principio, pruebo seguido y pongo especial atención en los casos que rompen un buen diseño. Me gusta trabajar de cerca con producto e ingeniería, y cambio una idea con gusto cuando aprendemos algo nuevo.",
+      },
+      {
+        label: "Ahora",
+        content:
+          "Estoy creando Hold, una app de respiración para Apple Watch, en SwiftUI con Claude Code.",
       },
       {
         label: "Herramientas",
-        content:
-          "Figma, HTML y CSS. También uso herramientas de diseño y desarrollo asistidas por IA: Cursor, Figma Make, Claude y Lovable.",
+        content: "Figma, Amplitude, Claude, Cursor, Figma Make, Lovable, HTML, CSS",
+      },
+      {
+        label: "Idiomas",
+        content: "Español (nativo), inglés (fluido)",
       },
     ],
     blockTitle: {

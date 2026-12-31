@@ -50,7 +50,13 @@ export default function AboutPage() {
             </h2>
             <div className="about-row-body">
               {typeof section.content === "string" ? (
-                <p className="about-row-text">{section.content}</p>
+                section.content
+                  .split("\n\n")
+                  .map((para, i) => (
+                    <p key={i} className="about-row-text">
+                      {para}
+                    </p>
+                  ))
               ) : (
                 section.content
               )}

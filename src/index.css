@@ -4,11 +4,10 @@
   --color-page: #f9f9f9;
   --color-hero-band: #f5f5f5;
   --color-surface: #ffffff;
-  --color-accent: #ff002d;
-  --color-text: #4a4a4a;
+  --color-text: #595959;
   --color-text-muted: #8e8e8e;
   --color-text-strong: #1a1a1a;
-  --color-rule: #ff002d;
+  --color-rule: #e3e3e3;
   --radius-card: 14px;
   --radius-pill: 999px;
   --shadow-lang: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -153,15 +152,16 @@ a:hover {
 .nav-link {
   font-size: 0.9375rem;
   font-weight: 400;
-  color: var(--color-text-strong);
+  color: var(--color-text);
 }
 
 .nav-link--active {
-  color: var(--color-accent);
+  color: var(--color-text-strong);
+  font-weight: 500;
 }
 
 .nav-link:hover {
-  color: var(--color-accent);
+  color: var(--color-text-strong);
 }
 
 .lang-wrap {
@@ -181,7 +181,7 @@ a:hover {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-text-strong);
   background: var(--color-surface);
   border: none;
   border-radius: var(--radius-pill);
@@ -234,14 +234,18 @@ a:hover {
   font: inherit;
   font-size: 0.875rem;
   text-align: left;
-  color: var(--color-text-strong);
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .lang-menu-option:hover,
 .lang-menu-option[aria-selected="true"] {
-  background: rgba(255, 0, 45, 0.06);
-  color: var(--color-accent);
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-text-strong);
+}
+
+.lang-menu-option[aria-selected="true"] {
+  font-weight: 500;
 }
 
 /* Hero — full-bleed grey band (aligned with navbar on home) */
@@ -300,7 +304,7 @@ a:hover {
   font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 400;
   letter-spacing: -0.02em;
-  color: var(--color-accent);
+  color: var(--color-text-strong);
 }
 
 .work-dates {
@@ -324,6 +328,62 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+}
+
+.work-more {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: flex;
+  justify-content: center;
+}
+
+.see-more-button {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text-strong);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.unlock-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.unlock-input {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  border: 1px solid #ddd;
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1rem;
+}
+
+.unlock-submit {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-surface);
+  background: var(--color-text-strong);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1.25rem;
+  cursor: pointer;
+}
+
+.unlock-error {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
 }
 
 .project-media {
@@ -439,16 +499,18 @@ a.project-name:hover {
   line-height: inherit;
 }
 
-.project-name a:hover {
-  color: var(--color-accent);
-}
-
 .project-desc {
   margin: 0;
   max-width: 52rem;
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--color-text);
+}
+
+.project-desc a,
+.hero-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* About page */
@@ -464,7 +526,7 @@ a.project-name:hover {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 400;
   letter-spacing: -0.02em;
-  color: var(--color-accent);
+  color: var(--color-text-strong);
 }
 
 .about-grid {
@@ -477,7 +539,7 @@ a.project-name:hover {
   margin: 0 0 0.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-text-strong);
 }
 
 .about-row-body {
@@ -488,7 +550,12 @@ a.project-name:hover {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  color: #000000;
+  color: var(--color-text);
+}
+
+.about-row-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .about-row-text + .about-row-text {
@@ -526,11 +593,9 @@ a.project-name:hover {
   display: inline-block;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-accent);
-}
-
-.footer-linkedin:hover {
+  color: var(--color-text-strong);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-email {
@@ -539,14 +604,15 @@ a.project-name:hover {
   color: var(--color-text-strong);
 }
 
-.footer-email a:hover {
-  color: var(--color-accent);
+.footer-email a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-copy {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--color-text-strong);
+  color: var(--color-text);
 }
 
 /* Case study (project) page */
@@ -580,7 +646,7 @@ a.project-name:hover {
   margin: 0 0 1.25rem;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
-  color: #000000;
+  color: var(--color-text-strong);
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -601,20 +667,25 @@ a.project-name:hover {
   margin: 0 0 0.2rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-text-strong);
 }
 
 .project-meta-row dd {
   margin: 0;
   font-size: 1rem;
-  color: #000000;
+  color: var(--color-text);
 }
 
 .project-intro-copy p {
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: #000000;
+  color: var(--color-text);
+}
+
+.project-intro-copy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .project-case-blocks {
@@ -648,8 +719,13 @@ a.project-name:hover {
   margin: 0 0 1rem;
   font-size: 1rem;
   line-height: 1.65;
-  color: #000000;
+  color: var(--color-text);
   white-space: pre-line;
+}
+
+.project-block-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .project-block-prose p:last-child {

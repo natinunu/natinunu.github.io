@@ -80,5 +80,25 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Slugs excluded from the homepage grid even though their case-study page stays reachable. */
+const HOME_HIDDEN_SLUGS = new Set(["thumbnails"]);
+
+/** Case studies kept in the code but only reachable after the password gate is unlocked. */
+export const PASSWORD_GATED_SLUGS = new Set([
+  "promotions",
+  "featured-stores",
+  "home-banners",
+  "quick-add",
+  "fun-concepts",
+]);
+
 /** Shown on the Work page only; add `coverSrc` when the cover is ready. */
-export const WORK_PAGE_PROJECTS: Project[] = PROJECTS.filter((p) => Boolean(p.coverSrc?.trim()));
+export const WORK_PAGE_PROJECTS: Project[] = PROJECTS.filter(
+  (p) =>
+    Boolean(p.coverSrc?.trim()) &&
+    !HOME_HIDDEN_SLUGS.has(p.slug) &&
+    !PASSWORD_GATED_SLUGS.has(p.slug),
+);
+
+/** The password-gated projects, shown on the homepage only once unlocked. */
+export const GATED_PROJECTS: Project[] = PROJECTS.filter((p) => PASSWORD_GATED_SLUGS.has(p.slug));
